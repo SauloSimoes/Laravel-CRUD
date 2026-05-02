@@ -1,0 +1,14 @@
+<?php
+
+use App\Http\Controllers\Admin\CursoController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return redirect()->route('admin.cursos');
+});
+Route::get('/admin/cursos', [CursoController::class, 'index'])->name('admin.cursos');
+Route::get('/admin/cursos/adicionar', [CursoController::class, 'adicionar'])->name('admin.cursos.adicionar');
+Route::post('/admin/cursos/salvar', [CursoController::class, 'salvar'])->name('admin.cursos.salvar');
+Route::get('/admin/cursos/editar/{id}', [CursoController::class, 'editar'])->name('admin.cursos.editar');
+Route::put('/admin/cursos/atualizar/{id}', [CursoController::class, 'atualizar'])->name('admin.cursos.atualizar');
+Route::get('/admin/cursos/excluir/{id}', [CursoController::class, 'excluir'])->name('admin.cursos.excluir');
