@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Admin;
-
+use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Curso; 
@@ -20,16 +20,29 @@ class CursoController extends Controller
         return view('admin.adicionar');
     }
 
-   public function salvar(Request $request)
-    {
-        $dados = $request->all();
-        
-        $dados['publicado'] = isset($dados['publicado']) ? 'sim' : 'nao';        
-        $dados['imagem'] = ''; 
-        
-        Curso::create($dados);
-        return redirect()->route('admin.cursos');
+  public function salvar(Request $request)
+{
+    $dados = $request->all();
+
+    $dados['publicado'] = isset($dados['publicado']) 
+        ? 'sim' 
+        : 'não';
+
+    if($request->hasFile('imagem')){
+
+        $imagem = $request->file('imagem');
+
+        $nomeImagem = time() . '.' . $imagem->getClientOriginalExtension();
+
+        $imagem->move(public_path('uploads/cursos'), $nomeImagem);
+
+        $dados['imagem'] = 'uploads/cursos/' . $nomeImagem;
     }
+
+    Curso::create($dados);
+
+    return redirect()->route('admin.cursos');
+}
     public function editar($id)
     {
         $curso = Curso::find($id);
@@ -40,15 +53,34 @@ class CursoController extends Controller
     }
 
     public function atualizar(Request $request, $id)
-    {
-        $dados = $request->all();
-        $dados['publicado'] = isset($dados['publicado']) ? 'sim' : 'nao';
-        $dados['imagem'] = ''; 
+{
+    $curso = Curso::find($id);
 
-        Curso::find($id)->update($dados);
+    $dados = $request->all();
 
-        return redirect()->route('admin.cursos');
+    $dados['publicado'] = isset($dados['publicado'])
+        ? 'sim'
+        : 'não';
+
+    if($request->hasFile('imagem')){
+
+        if($curso->imagem && file_exists(public_path($curso->imagem))){
+            unlink(public_path($curso->imagem));
+        }
+
+        $imagem = $request->file('imagem');
+
+        $nomeImagem = time() . '.' . $imagem->getClientOriginalExtension();
+
+        $imagem->move(public_path('uploads/cursos'), $nomeImagem);
+
+        $dados['imagem'] = 'uploads/cursos/' . $nomeImagem;
     }
+
+    $curso->update($dados);
+
+    return redirect()->route('admin.cursos');
+}
 
     public function excluir($id)
     {

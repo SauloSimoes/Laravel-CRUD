@@ -14,13 +14,19 @@ return new class extends Migration
         Schema::create('cursos', function (Blueprint $table) {
 
             $table->increments('id');
-            $table->string('titulo');
-            $table->string('descricao');
-            $table->string('imagem');
-            $table->decimal('valor', 5, 2);
-            $table->enum('publicado', ['sim', 'não'])->default('não');
-            $table->timestamps();
 
+            $table->string('titulo');
+
+            $table->text('descricao');
+
+            $table->string('imagem')->nullable();
+
+            $table->decimal('valor', 8, 2);
+
+            $table->enum('publicado', ['sim', 'não'])
+                  ->default('não');
+
+            $table->timestamps();
         });
     }
 

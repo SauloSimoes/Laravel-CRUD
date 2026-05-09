@@ -6,7 +6,9 @@
 <div class="container">
     <h3 class="center">Adicionar Curso</h3>
 
-    <form action="{{ route('admin.cursos.salvar') }}" method="post">
+    <form action="{{ route('admin.cursos.salvar') }}" 
+      method="post"
+      enctype="multipart/form-data">
         @csrf
 
         <div class="input-field">
@@ -31,6 +33,17 @@
             </label>
         </p>
         <br>
+
+        <div class="file-field input-field">
+    <div class="btn">
+        <span>Imagem</span>
+        <input type="file" name="imagem">
+    </div>
+
+    <div class="file-path-wrapper">
+        <input class="file-path validate" type="text">
+    </div>
+</div>
 
         <button class="btn blue" type="submit">Salvar</button>
     </form>
