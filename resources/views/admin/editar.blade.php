@@ -6,7 +6,7 @@
 <div class="container">
     <h3 class="center">Editar {{ $curso->titulo }}</h3>
 
-    <form action="{{ route('admin.cursos.atualizar', $curso->id) }}" method="post">
+    <form action="{{ route('admin.cursos.atualizar', $curso->id) }}" method="post" enctype="multipart/form-data">
         @csrf
         
         @method('put')
@@ -32,6 +32,25 @@
                 <span>Publicar?</span>
             </label>
         </p>
+        <br>
+
+        @if(isset($curso->imagem) && $curso->imagem)
+            <div class="input-field">
+                <p>Imagem atual:</p>
+                <img width="150" src="{{ asset($curso->imagem) }}" alt="{{ $curso->titulo }}" style="border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
+            </div>
+            <br>
+        @endif
+
+        <div class="file-field input-field">
+            <div class="btn blue-grey">
+                <span>Nova Imagem</span>
+                <input type="file" name="imagem">
+            </div>
+            <div class="file-path-wrapper">
+                <input class="file-path validate" type="text" placeholder="Selecione uma nova imagem se desejar alterá-la">
+            </div>
+        </div>
         <br>
 
         <button class="btn orange" type="submit">Atualizar</button>

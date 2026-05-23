@@ -32,7 +32,7 @@ class CursoController extends Controller
 
         $imagem = $request->file('imagem');
 
-        $nomeImagem = time() . '.' . $imagem->getClientOriginalExtension();
+        $nomeImagem = time() . '.' . $imagem->guessClientExtension();
 
         $imagem->move(public_path('uploads/cursos'), $nomeImagem);
 
