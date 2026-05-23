@@ -19,4 +19,10 @@ class Curso extends Model
     protected $casts = [
         'valor' => 'decimal:2',
     ];
+
+    // UM Curso possui MUITOS Alunos
+    public function alunos()
+    {
+        return $this->hasMany(Aluno::class, 'id_curso');
+    }
 }
